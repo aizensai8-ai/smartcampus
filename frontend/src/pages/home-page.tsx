@@ -250,7 +250,7 @@ export function HomePage() {
       <Feature108
         badge="Nex Campus"
         heading="Built for portal access, live updates, course discovery, and campus support"
-        description="The same premium section structure now introduces student navigation, campus events, class exploration, and service visibility instead of a generic demo flow."
+        description="The same premium section structure now introduces student navigation, event registration, course exploration, and service visibility instead of a generic demo flow."
         tabs={[
           {
             value: "tab-1",

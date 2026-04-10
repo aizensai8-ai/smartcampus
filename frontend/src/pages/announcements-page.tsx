@@ -1,5 +1,5 @@
 ﻿import { motion } from "framer-motion";
-import { CalendarHeart, ExternalLink, Sparkles, Ticket } from "lucide-react";
+import { ExternalLink, Sparkles, Ticket } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { CampusSectionHeading } from "@/components/campus/campus-section-heading";
