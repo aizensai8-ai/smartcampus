@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="health-blue" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EE7FF" />
+      <stop offset="0.55" stop-color="#29C7FF" />
+      <stop offset="1" stop-color="#2B66FF" />
+    </linearGradient>
+    <filter id="health-glow" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="3.5" result="effect1_foregroundBlur"/>
+    </filter>
+  </defs>
+  <g filter="url(#health-glow)">
+    <rect x="10" y="8" width="44" height="48" rx="14" fill="url(#health-blue)" />
+  </g>
+  <path
+    d="M24 19.5H29.5V30.5H34.5V19.5H40V44.5H34.5V34.8H29.5V44.5H24V19.5Z"
+    fill="#07101F"
+  />
+  <path
+    d="M24 19.5H29.5V30.5H34.5V19.5H40V44.5H34.5V34.8H29.5V44.5H24V19.5Z"
+    fill="white"
+    fill-opacity="0.9"
+  />
+</svg>

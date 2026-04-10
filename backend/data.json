@@ -1,0 +1,220 @@
+{
+  "users": [],
+  "announcements": [
+    {
+      "id": "an-1",
+      "title": "3rd sem results are announced",
+      "category": "Academic Update",
+      "body": "Third semester results are now live inside Nex Campus. Students can check their scorecards and contact support if any record needs review.",
+      "priority": "High",
+      "publishedAt": "2026-04-10",
+      "audience": "All students"
+    },
+    {
+      "id": "an-2",
+      "title": "USN login sync improved across the portal",
+      "category": "Portal Notice",
+      "body": "USN-based profiles now keep sign-in, support, and portal updates aligned in one cleaner flow.",
+      "priority": "Medium",
+      "publishedAt": "2026-04-08",
+      "audience": "Portal users"
+    },
+    {
+      "id": "an-3",
+      "title": "I-0.1 Sphere registration is open",
+      "category": "Events",
+      "body": "The upcoming launch lane includes Ideathon and Hackathon tracks under the I-0.1 Sphere event series.",
+      "priority": "Medium",
+      "publishedAt": "2026-04-07",
+      "audience": "Students and teams"
+    },
+    {
+      "id": "an-4",
+      "title": "Learning resource center extends evening access",
+      "category": "Facilities",
+      "body": "Study pods, reading desks, and support counters remain available later in the evening for student catch-up and calm study time.",
+      "priority": "Low",
+      "publishedAt": "2026-04-05",
+      "audience": "Students and faculty"
+    }
+  ],
+  "courses": [
+    {
+      "id": "cs-1",
+      "slug": "data-science",
+      "code": "DS-101",
+      "title": "Data Science",
+      "department": "Computer Science",
+      "level": "Foundation",
+      "credits": 4,
+      "mode": "Online",
+      "instructor": "Dr. Nisha Rao",
+      "schedule": "Mon, Wed 10:00 - 11:30",
+      "seatsAvailable": 24,
+      "status": "Open",
+      "overview": "Learn how to read, clean, and communicate campus data with practical analysis workflows.",
+      "outcomes": [
+        "Understand data basics",
+        "Work with spreadsheets and visuals",
+        "Present useful insights clearly"
+      ],
+      "tags": ["Analytics", "Statistics", "Visuals"]
+    },
+    {
+      "id": "cs-2",
+      "slug": "c-programming",
+      "code": "CP-101",
+      "title": "C Programming",
+      "department": "Computer Science",
+      "level": "Foundation",
+      "credits": 4,
+      "mode": "Hybrid",
+      "instructor": "Prof. Arjun Mehta",
+      "schedule": "Tue, Thu 1:30 - 3:00",
+      "seatsAvailable": 18,
+      "status": "Open",
+      "overview": "Build a solid programming base with variables, loops, functions, and problem solving.",
+      "outcomes": [
+        "Write simple console programs",
+        "Use functions and arrays",
+        "Practice logical thinking"
+      ],
+      "tags": ["Programming", "Logic", "Syntax"]
+    },
+    {
+      "id": "cs-3",
+      "slug": "web-development",
+      "code": "WD-101",
+      "title": "Web Development",
+      "department": "AI Lab",
+      "level": "Foundation",
+      "credits": 4,
+      "mode": "Online",
+      "instructor": "Dr. Sana Iqbal",
+      "schedule": "Friday 9:00 - 12:00",
+      "seatsAvailable": 30,
+      "status": "Open",
+      "overview": "Create responsive websites using modern structure, styling, and interaction basics.",
+      "outcomes": [
+        "Structure pages with clean HTML",
+        "Style layouts with modern CSS",
+        "Add simple interactive features"
+      ],
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "id": "cs-4",
+      "slug": "about-ai",
+      "code": "AI-101",
+      "title": "About AI",
+      "department": "AI Lab",
+      "level": "Advanced",
+      "credits": 3,
+      "mode": "Hybrid",
+      "instructor": "Prof. Leena Kapoor",
+      "schedule": "Mon 3:30 - 5:00",
+      "seatsAvailable": 20,
+      "status": "Open",
+      "overview": "Understand what artificial intelligence is, where it helps, and how students can use it responsibly.",
+      "outcomes": [
+        "Learn core AI ideas",
+        "See practical use cases",
+        "Discuss responsible usage"
+      ],
+      "tags": ["AI Basics", "Ethics", "Future Skills"]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "fa-1",
+      "slug": "learning-resource-center",
+      "name": "Learning Resource Center",
+      "category": "Library",
+      "building": "North Wing",
+      "floor": "Level 2-4",
+      "hours": "7:00 AM - 10:00 PM",
+      "status": "Open",
+      "description": "Quiet reading rooms, collaborative desks, self-checkout kiosks, and campus printing support live here.",
+      "services": ["Study pods", "Book checkout", "Printing", "Quiet rooms"],
+      "accessibility": ["Lift access", "Accessible seating", "Ramp entry"],
+      "occupancy": "62% occupied",
+      "contact": "library@smartcampus.edu"
+    },
+    {
+      "id": "fa-2",
+      "slug": "innovation-studio",
+      "name": "Innovation Studio",
+      "category": "Lab",
+      "building": "Tech Block",
+      "floor": "Level 1",
+      "hours": "8:00 AM - 8:30 PM",
+      "status": "Open",
+      "description": "A prototyping space for robotics, app demos, and interdisciplinary build sessions.",
+      "services": ["3D printing", "Maker tools", "Demo benches", "Mentor desk"],
+      "accessibility": ["Assistive workstations", "Wide aisles", "Staff support"],
+      "occupancy": "48% occupied",
+      "contact": "studio@smartcampus.edu"
+    },
+    {
+      "id": "fa-3",
+      "slug": "student-success-center",
+      "name": "Student Success Center",
+      "category": "Support",
+      "building": "Student Hub",
+      "floor": "Level 2",
+      "hours": "9:00 AM - 6:00 PM",
+      "status": "Open",
+      "description": "Advising, wellness referrals, financial aid guidance, and academic planning in one calm desk.",
+      "services": ["Advising", "Wellness support", "Career help", "Scholarship guidance"],
+      "accessibility": ["Private rooms", "Low-sensory zone", "Step-free entry"],
+      "occupancy": "33% occupied",
+      "contact": "support@smartcampus.edu"
+    },
+    {
+      "id": "fa-4",
+      "slug": "event-forum",
+      "name": "Event Forum",
+      "category": "Events",
+      "building": "Central Quad",
+      "floor": "Ground",
+      "hours": "Open for scheduled events",
+      "status": "Open",
+      "description": "The main gathering space for announcements, student showcases, speaker nights, and club launches.",
+      "services": ["Stage setup", "AV support", "Audience seating", "Club showcases"],
+      "accessibility": ["Wheelchair zones", "Hearing support", "Clear signage"],
+      "occupancy": "Event-based",
+      "contact": "events@smartcampus.edu"
+    },
+    {
+      "id": "fa-5",
+      "slug": "food-court",
+      "name": "Campus Food Court",
+      "category": "Dining",
+      "building": "West Plaza",
+      "floor": "Ground",
+      "hours": "8:00 AM - 11:00 PM",
+      "status": "Limited",
+      "description": "Multiple food counters with cashless payment, seating status, and late-evening snack access.",
+      "services": ["Dining", "Pickup counters", "Water refill", "Cashless pay"],
+      "accessibility": ["Accessible counters", "Allergy labels", "Seating bays"],
+      "occupancy": "79% occupied",
+      "contact": "dining@smartcampus.edu"
+    },
+    {
+      "id": "fa-6",
+      "slug": "residential-desk",
+      "name": "Residential Desk",
+      "category": "Housing",
+      "building": "Residence Hall A",
+      "floor": "Ground",
+      "hours": "24/7",
+      "status": "Maintenance",
+      "description": "Residential assistance, room issue reporting, and late-night help desk for students living on campus.",
+      "services": ["Room requests", "Key help", "Safety support", "Weekend coordination"],
+      "accessibility": ["24/7 staff", "Emergency response", "Accessible desk"],
+      "occupancy": "Under maintenance",
+      "contact": "housing@smartcampus.edu"
+    }
+  ],
+  "supportMessages": []
+}
