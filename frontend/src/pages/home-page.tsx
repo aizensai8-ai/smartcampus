@@ -17,6 +17,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { EvervaultCard } from "@/components/ui/evervault-card";
 import { Spotlight } from "@/components/ui/spotlight";
 import { useCampus } from "@/context/campus-context";
+import { upcomingEvents } from "@/data/mock-campus";
 
 const trustItems = [
   {
@@ -176,8 +177,8 @@ export function HomePage() {
                         <p className="text-xs uppercase tracking-[0.25em] text-cyan-200/65">
                           Next event
                         </p>
-                        <p className="mt-2 text-sm font-semibold text-white">Spring showcase</p>
-                        <p className="mt-1 text-xs text-slate-400">Central Quad - Friday 6:30 PM</p>
+                        <p className="mt-2 text-sm font-semibold text-white">{upcomingEvents[0].title}</p>
+                        <p className="mt-1 text-xs text-slate-400">{upcomingEvents[0].venue} · {upcomingEvents[0].time}</p>
                       </div>
                     </div>
                   </div>

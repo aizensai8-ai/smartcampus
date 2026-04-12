@@ -3,7 +3,9 @@ import { Announcement } from "../models/announcement.js";
 import { Course } from "../models/course.js";
 import { Facility } from "../models/facility.js";
 import { SupportMessage } from "../models/support-message.js";
+import { User } from "../models/user.js";
 import { adminMiddleware, authMiddleware } from "../middleware/auth.js";
+import { toPublicUser } from "../utils/auth.js";
 import {
   announcementSchema,
   courseSchema,
@@ -233,6 +235,20 @@ router.patch("/support-messages/:id", async (req, res) => {
     }
     res.status(500).json({ message: "Failed to update support message" });
   }
+});
+
+router.get("/users", async (_req, res) => {
+  const users = await User.find({}).sort({ createdAt: -1 }).lean();
+  res.json({ users: users.map(toPublicUser) });
+});
+
+router.delete("/users/:id", async (req, res) => {
+  const user = await User.findByIdAndDelete(req.params.id).lean();
+  if (!user) {
+    res.status(404).json({ message: "User not found." });
+    return;
+  }
+  res.json({ user: toPublicUser(user) });
 });
 
 export default router;

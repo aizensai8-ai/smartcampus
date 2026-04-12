@@ -238,6 +238,30 @@ export const facilities: CampusFacility[] = [
   },
 ];
 
+export const upcomingEvents = [
+  {
+    title: "I-0.1 Sphere",
+    date: "2026-04-14",
+    time: "10:00 AM",
+    venue: "Central Quad",
+    note: "A launch-style student showcase for ideas, projects, and team introductions.",
+  },
+  {
+    title: "Ideathon",
+    date: "2026-04-17",
+    time: "1:30 PM",
+    venue: "Innovation Studio",
+    note: "A fast idea sprint for students building practical campus-first solutions.",
+  },
+  {
+    title: "Hackathon",
+    date: "2026-04-20",
+    time: "9:00 AM",
+    venue: "Tech Block",
+    note: "A build challenge for teams that want to prototype, present, and ship.",
+  },
+] as const;
+
 export const initialSession: UserSession = {
   name: "Guest Student",
   email: "",

@@ -1,4 +1,5 @@
 import { Loader2, Save, Trash2 } from "lucide-react";
+import { Navigate } from "react-router-dom";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 
 import { CampusSectionHeading } from "@/components/campus/campus-section-heading";
@@ -76,6 +77,7 @@ export function AdminDashboardPage() {
     getSupportMessages,
     updateSupportMessageStatus,
     session,
+    isHydrating,
   } = useCampus();
 
   const [supportMessages, setSupportMessages] = useState<SupportMessage[]>([]);
@@ -118,7 +120,11 @@ export function AdminDashboardPage() {
     [announcements.length, courses.length, facilities.length, supportMessages.length],
   );
 
-  if (session.role !== "admin") {
+  if (!isHydrating && !session.isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (!isHydrating && session.role !== "admin") {
     return (
       <section className="px-4 py-16 md:py-20">
         <div className="mx-auto max-w-4xl rounded-[2rem] border border-white/10 bg-white/5 p-10 text-center backdrop-blur-xl">
@@ -127,8 +133,8 @@ export function AdminDashboardPage() {
           </p>
           <h1 className="mt-4 text-3xl font-semibold text-white">Admin access only</h1>
           <p className="mt-4 text-sm leading-7 text-slate-300">
-            Sign in with the campus admin account to manage announcements, courses,
-            facilities, and the support inbox.
+            Your account does not have admin permissions. Contact the campus administrator
+            if you believe this is an error.
           </p>
         </div>
       </section>

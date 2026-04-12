@@ -122,6 +122,25 @@ export interface AdminCoursePayload {
   tags: string[];
 }
 
+export interface EventRegistration {
+  id: string;
+  eventTitle: string;
+  eventDate: string;
+  participantName: string;
+  usn: string;
+  college: string;
+  email: string;
+}
+
+export interface EventRegistrationPayload {
+  eventTitle: string;
+  eventDate: string;
+  participantName: string;
+  usn: string;
+  college: string;
+  email: string;
+}
+
 export interface AdminFacilityPayload {
   id: string;
   slug: string;

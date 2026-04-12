@@ -1,6 +1,6 @@
 ﻿import { motion } from "framer-motion";
 import { ExternalLink, Sparkles, Ticket } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import { CampusSectionHeading } from "@/components/campus/campus-section-heading";
 import { Badge } from "@/components/ui/badge";
@@ -10,30 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCampus } from "@/context/campus-context";
 import { useToast } from "@/context/toast-context";
-
-const upcomingEvents = [
-  {
-    title: "I-0.1 Sphere",
-    date: "2026-04-14",
-    time: "10:00 AM",
-    venue: "Central Quad",
-    note: "A launch-style student showcase for ideas, projects, and team introductions.",
-  },
-  {
-    title: "Ideathon",
-    date: "2026-04-17",
-    time: "1:30 PM",
-    venue: "Innovation Studio",
-    note: "A fast idea sprint for students building practical campus-first solutions.",
-  },
-  {
-    title: "Hackathon",
-    date: "2026-04-20",
-    time: "9:00 AM",
-    venue: "Tech Block",
-    note: "A build challenge for teams that want to prototype, present, and ship.",
-  },
-] as const;
+import { upcomingEvents } from "@/data/mock-campus";
 
 type RegistrationForm = {
   participantName: string;
@@ -43,7 +20,7 @@ type RegistrationForm = {
 };
 
 export function AnnouncementsPage() {
-  const { announcements } = useCampus();
+  const { announcements, submitEventRegistration } = useCampus();
   const { showToast } = useToast();
   const featuredAnnouncement = announcements[0];
   const [selectedEvent, setSelectedEvent] = useState<(typeof upcomingEvents)[number] | null>(
@@ -56,27 +33,36 @@ export function AnnouncementsPage() {
     email: "",
   });
   const [registered, setRegistered] = useState("");
+  const formRef = useRef<HTMLDivElement>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!selectedEvent || !form.participantName || !form.usn || !form.college || !form.email) {
       setRegistered("Please fill out every field to register.");
       return;
     }
 
-    const message = `${form.participantName} is registered for ${selectedEvent.title}.`;
-    setRegistered(message);
-    showToast({
-      tone: "success",
-      title: "Registration saved",
-      description: message,
-    });
-    setForm({
-      participantName: "",
-      usn: "",
-      college: "",
-      email: "",
-    });
+    try {
+      await submitEventRegistration({
+        eventTitle: selectedEvent.title,
+        eventDate: selectedEvent.date,
+        participantName: form.participantName,
+        usn: form.usn,
+        college: form.college,
+        email: form.email,
+      });
+      const message = `${form.participantName} is registered for ${selectedEvent.title}.`;
+      setRegistered(message);
+      showToast({
+        tone: "success",
+        title: "Registration saved",
+        description: message,
+      });
+      setForm({ participantName: "", usn: "", college: "", email: "" });
+    } catch {
+      setRegistered("Registration failed. Please try again.");
+      showToast({ tone: "error", title: "Registration failed", description: "Please try again." });
+    }
   };
 
   return (
@@ -150,7 +136,10 @@ export function AnnouncementsPage() {
                       </div>
                       <Button
                         className="rounded-full bg-cyan-400 text-slate-950 hover:bg-cyan-300"
-                        onClick={() => setSelectedEvent(event)}
+                        onClick={() => {
+                          setSelectedEvent(event);
+                          formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}
                       >
                         Register
                       </Button>
@@ -163,7 +152,7 @@ export function AnnouncementsPage() {
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <Card className="rounded-[2rem] border-white/10 bg-white/5 backdrop-blur-xl">
+          <Card ref={formRef} className="rounded-[2rem] border-white/10 bg-white/5 backdrop-blur-xl">
             <CardContent className="p-8">
               <div className="flex items-center justify-between gap-4">
                 <div>

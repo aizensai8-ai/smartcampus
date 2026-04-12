@@ -39,6 +39,18 @@ export function normalizeSupportMessage(message) {
   });
 }
 
+export function normalizeEventRegistration(reg) {
+  return {
+    id: reg.id ?? reg._id.toString(),
+    eventTitle: reg.eventTitle,
+    eventDate: reg.eventDate,
+    participantName: reg.participantName,
+    usn: reg.usn,
+    college: reg.college,
+    email: reg.email,
+  };
+}
+
 export function normalizePublicListItem(item) {
   return {
     ...item,

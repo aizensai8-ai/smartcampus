@@ -96,6 +96,15 @@ export const supportMessageSchema = z.object({
   createdAt: z.string(),
 });
 
+export const eventRegistrationSchema = z.object({
+  eventTitle: z.string().min(2),
+  eventDate: z.string().min(4),
+  participantName: z.string().min(2),
+  usn: z.string().min(4),
+  college: z.string().min(2),
+  email: z.string().email(),
+});
+
 export function getFirstZodMessage(error, fallback) {
   if (error instanceof z.ZodError) {
     return error.issues[0]?.message ?? fallback;

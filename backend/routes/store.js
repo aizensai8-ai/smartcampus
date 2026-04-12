@@ -1,12 +1,13 @@
 import express from "express";
 import { Announcement } from "../models/announcement.js";
 import { Course } from "../models/course.js";
+import { EventRegistration } from "../models/event-registration.js";
 import { Facility } from "../models/facility.js";
 import { SupportMessage } from "../models/support-message.js";
 import { authMiddleware } from "../middleware/auth.js";
 import { toPublicUser } from "../utils/auth.js";
-import { normalizeAnnouncement, normalizeCourse, normalizeFacility } from "../utils/normalizers.js";
-import { getFirstZodMessage, supportSchema } from "../utils/schemas.js";
+import { normalizeAnnouncement, normalizeCourse, normalizeFacility, normalizeEventRegistration } from "../utils/normalizers.js";
+import { getFirstZodMessage, supportSchema, eventRegistrationSchema } from "../utils/schemas.js";
 
 const router = express.Router();
 
@@ -56,6 +57,21 @@ router.post("/support", async (req, res) => {
       return;
     }
     res.status(500).json({ message: "Failed to send message" });
+  }
+});
+
+router.post("/event-registrations", async (req, res) => {
+  try {
+    const payload = eventRegistrationSchema.parse(req.body);
+    const reg = await EventRegistration.create(payload);
+    res.status(201).json({ registration: normalizeEventRegistration(reg) });
+  } catch (error) {
+    const message = getFirstZodMessage(error, "Invalid registration");
+    if (message) {
+      res.status(400).json({ message });
+      return;
+    }
+    res.status(500).json({ message: "Failed to save registration" });
   }
 });
 

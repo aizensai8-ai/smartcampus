@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useEffect, useState, type PropsWithChildren } from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type PropsWithChildren } from "react";
 
 import {
   announcements as fallbackAnnouncements,
@@ -15,6 +15,8 @@ import type {
   CampusAnnouncement,
   CampusCourse,
   CampusFacility,
+  EventRegistration,
+  EventRegistrationPayload,
   PublicUser,
   SupportFormData,
   SupportMessage,
@@ -35,6 +37,7 @@ interface CampusContextValue {
     usn: string;
   }) => Promise<void>;
   submitSupport: (payload: SupportFormData) => Promise<string>;
+  submitEventRegistration: (payload: EventRegistrationPayload) => Promise<EventRegistration>;
   getSupportMessages: () => Promise<SupportMessage[]>;
   getAdminAnnouncements: () => Promise<CampusAnnouncement[]>;
   createAdminAnnouncement: (
@@ -148,10 +151,18 @@ export function CampusProvider({ children }: PropsWithChildren) {
     return data.message;
   };
 
-  const getSupportMessages = async () => {
+  const submitEventRegistration = useCallback(async (payload: EventRegistrationPayload) => {
+    const data = await apiFetch<{ registration: EventRegistration }>("/event-registrations", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    return data.registration;
+  }, []);
+
+  const getSupportMessages = useCallback(async () => {
     const data = await apiFetch<{ messages: SupportMessage[] }>("/admin/support-messages");
     return data.messages;
-  };
+  }, []);
 
   const updateSupportMessageStatus = async (messageId: string, status: string) => {
     const data = await apiFetch<{ message: SupportMessage }>(
@@ -290,6 +301,7 @@ export function CampusProvider({ children }: PropsWithChildren) {
         logout,
         signup,
         submitSupport,
+        submitEventRegistration,
         getSupportMessages,
         getAdminAnnouncements,
         createAdminAnnouncement,
